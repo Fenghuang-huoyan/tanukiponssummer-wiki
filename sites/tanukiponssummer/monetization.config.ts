@@ -22,12 +22,12 @@ export const monetizationConfig = {
       affiliateUrl: '',
     },
     {
-      id: 'lootbar-steam-wallet',
-      storeName: 'Steam Wallet Gift Cards (LootBar)',
-      badge: 'Discounted PC Wallet',
-      drm: 'Instant Digital Code · Redeems on Steam',
-      priceLabel: 'Save on $20 Steam Card',
-      affiliateUrl: 'https://www.lootbar.com/gift-card/steam-wallet-code?aff_short=dropcodex',
+      id: 'lootbar-game-pass',
+      storeName: 'Xbox & PC Game Pass Ultimate (LootBar)',
+      badge: 'Day-1 Game Pass Title',
+      drm: 'US Digital Subscription Code · PC & Xbox',
+      priceLabel: 'Check Game Pass Deal',
+      affiliateUrl: 'https://www.lootbar.com/gift-card/xbox-game-pass?aff_short=dropcodex',
     },
     {
       id: 'lootbar-psn-wallet',
