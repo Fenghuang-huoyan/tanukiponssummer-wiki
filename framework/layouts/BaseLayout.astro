@@ -49,8 +49,23 @@ const ogImage = new URL(siteConfig.art.ogImage, siteConfig.url).href;
         <script is:inline define:vars={{ gaId }}>
           window.dataLayer = window.dataLayer || [];
           function gtag(){window.dataLayer.push(arguments);}
+          window.gtag = gtag;
           gtag('js', new Date());
           gtag('config', gaId);
+          document.addEventListener('click', (e) => {
+            const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            const href = a.href || '';
+            const partner = a.getAttribute('data-aff-partner') || (href.includes('lootbar.') ? 'lootbar' : '');
+            if (partner && typeof window.gtag === 'function') {
+              window.gtag('event', 'affiliate_click', {
+                partner,
+                game: 'tanuki-pons-summer',
+                placement: a.getAttribute('data-aff-placement') || 'inline_link',
+                link_url: href,
+              });
+            }
+          });
         </script>
       </>
     )}

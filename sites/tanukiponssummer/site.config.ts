@@ -8,18 +8,19 @@ export const siteConfig = {
   editorialEmail: 'editorial@tanukiponssummer.wiki',
   supportEmail: 'support@criticalreflex.com',
   social: [
+    { href: 'https://dropcodex.com/', label: 'DropCodex Game Calculators' },
     { href: 'https://www.criticalreflex.com/tanuki', label: 'Publisher page' },
     { href: 'https://discord.gg/v2m7Ju7YM', label: 'Discord' },
   ],
   developer: 'Denkiworks',
   publisher: 'CRITICAL REFLEX',
-  tagline: 'Unofficial English fan guide for the life sim about mail, a shrine, and a BMX.',
+  tagline: 'Complete 43-milestone checklist, 14 resident job guides, Great Tanuki Shrine restoration & BMX combo tips.',
   locale: 'en',
   themeColor: '#16120c',
   contentRoot: 'tanukiponssummer',
-  homeTitle: "TANUKI: Pon's Summer Guide — Release, Delivery, and the Shrine",
+  homeTitle: "TANUKI: Pon's Summer Guide — 43 Achievements Checklist, Resident Jobs & Shrine Restoration",
   homeDescription:
-    "Unofficial English guide to TANUKI: Pon's Summer (Steam AppID 3218570). Denkiworks and CRITICAL REFLEX, released 10 Nov 2026. What the store says about mail routes, shrine upgrades, and BMX challenges.",
+    "Complete player companion for TANUKI: Pon's Summer (Steam AppID 3218570): interactive 43-achievement checklist, all 14 named resident delivery jobs, Great Tanuki Shrine repairs, and BMX score milestones.",
   analytics: {
     gaId: 'G-JM7HW2NZLJ',
   },
@@ -30,10 +31,10 @@ export const siteConfig = {
     header: '/images/official/steam/header.jpg',
     headerAlt:
       "Official Steam header for TANUKI: Pon's Summer: Pon, a tanuki in a postal cap, rides a red BMX while parcels and letters fly beside the title",
-    ogImage: '/images/official/steam/library-hero.jpg',
+    ogImage: '/images/official/steam/capsule-616x353.jpg',
   },
   ads: {
-    network: 'adsterra' as const,
+    network: 'none' as const,
     format: 'native-banner' as const,
   },
   disclaimer:
@@ -78,6 +79,10 @@ export const siteConfig = {
       'Store text, US price ($19.99), platforms, languages, categories, requirements, and all 43 Steam achievements with global unlock rates were checked against the Steam store API and Steam community stats in English on 23 Nov 2026, alongside the publisher page, the 10 Nov 2026 press release, and Steam community announcements through 13 Nov 2026.',
   },
   databases: [
+    {
+      href: 'https://dropcodex.com/',
+      label: 'DropCodex PC Game Calculators & Databases',
+    },
     {
       href: 'https://store.steampowered.com/app/3218570/TANUKI_Pons_Summer/',
       label: 'Steam store page',

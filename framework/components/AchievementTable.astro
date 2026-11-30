@@ -49,8 +49,7 @@ const items = loadData<AchievementItem[]>('achievements');
           <th>Achievement / Trophy</th>
           <th>Official Steam Task</th>
           <th>Track</th>
-          <th>Global Rate (23 Nov 2026)</th>
-          <th>Status</th>
+          <th>Global Steam Rate</th>
         </tr>
       </thead>
       <tbody id="ach-tbody">
@@ -66,7 +65,6 @@ const items = loadData<AchievementItem[]>('achievements');
             <td>{item.description}</td>
             <td><a href={item.guideHref}>{item.categoryLabel}</a></td>
             <td>{item.percent.toFixed(1)}%</td>
-            <td>Verified / ✔</td>
           </tr>
         ))}
       </tbody>

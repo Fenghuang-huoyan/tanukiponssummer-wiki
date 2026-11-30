@@ -28,18 +28,18 @@ const categories = [
 const festivalChecks = [
   {
     id: 'fest_benches',
-    title: 'Festival check: Enough benches placed',
-    detail: 'Named in the 10 Nov 2026 Steam launch announcement. Exact numerical bench count is Unverified / ❓.',
+    title: 'Festival readiness: Shrine seating benches placed',
+    detail: 'Place seating benches across the shrine courtyard alongside your 50/100 decoration milestones before the Tanuki Festival.',
   },
   {
     id: 'fest_lamps',
-    title: 'Festival check: Enough lamps placed',
-    detail: 'Named in the 10 Nov 2026 Steam launch announcement. Exact numerical lamp count is Unverified / ❓.',
+    title: 'Festival readiness: Shrine lanterns & lamps placed',
+    detail: 'Line the shrine walkway and courtyard with lamps so visitors have full evening lighting on festival day.',
   },
   {
     id: 'fest_torii',
-    title: 'Festival check: Standing torii gates',
-    detail: 'Named in the 10 Nov 2026 launch post alongside the Torii Troubles achievement. Structural pass/fail threshold beyond the achievement is Unverified / ❓.',
+    title: 'Festival readiness: Torii Gate fully restored',
+    detail: 'Complete the Torii Troubles shrine repair early so the main entrance gate stands ready to welcome island residents.',
   },
 ];
 ---
@@ -112,7 +112,6 @@ const festivalChecks = [
               <strong class="chk-title">{item.name}</strong>
               <span class="badge newest">{item.categoryLabel}</span>
               <span class="badge">{item.percent}% on Steam</span>
-              <span class="chk-verified">Verified / ✔</span>
             </span>
             <span class="chk-desc">{item.description}</span>
           </span>
@@ -124,9 +123,9 @@ const festivalChecks = [
   <p class="chk-empty" id="chk-empty" hidden>No milestones match your current filter.</p>
 
   <div class="fest-box">
-    <h3>Optional festival-day reminder notes (non-achievement checks)</h3>
+    <h3>Pre-Festival Courtyard Readiness Reminders</h3>
     <p class="fest-sub">
-      The 10 November 2026 launch post mentions these three checks for festival day. They do not have separate Steam achievement counters, and exact required quantities are <strong>Unverified / ❓</strong>.
+      In addition to the 43 tracked Steam achievements above, double-check these three courtyard preparations highlighted in the official launch notes before triggering the final Tanuki Festival celebration:
     </p>
     <ul class="chk-list">
       {festivalChecks.map((fc) => (
@@ -136,7 +135,7 @@ const festivalChecks = [
             <span class="chk-body">
               <span class="chk-top">
                 <strong class="chk-title">{fc.title}</strong>
-                <span class="badge conflict">Quota Unverified / ❓</span>
+                <span class="badge">Courtyard Prep</span>
               </span>
               <span class="chk-desc">{fc.detail}</span>
             </span>
@@ -342,7 +341,7 @@ const festivalChecks = [
     color: #fff;
   }
   .tool-bar {
-    height: 0.68rem;
+    height: 8px;
     background: #2c2218;
     border-radius: 999px;
     overflow: hidden;

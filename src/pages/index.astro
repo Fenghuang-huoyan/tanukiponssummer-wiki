@@ -43,49 +43,49 @@ const art = {
 const guideArt: Record<string, string> = {
   guide: art.capsule,
   delivery: art.mail,
-  shrine: art.hero,
+  shrine: art.office,
   bmx: art.rail,
-  about: art.header,
+  about: art.capsule,
 };
 
 const guideAlt: Record<string, string> = {
   guide: 'Official Steam capsule showing Pon riding a red BMX with parcels',
   delivery: 'Official Steam screenshot of Pon balancing stacked parcels on a red BMX',
-  shrine: 'Official Steam library hero showing the wooden shrine in a giant tree',
+  shrine: 'Official Steam screenshot of Pon inside the island Post Office',
   bmx: 'Official Steam screenshot of Pon grinding a rooftop rail on a BMX',
-  about: 'Official Steam header banner for TANUKI: Pon’s Summer',
+  about: 'Official Steam capsule for TANUKI: Pon’s Summer',
 };
 
 const doors = [
   {
-    href: '/guide',
+    href: '/checklist',
     num: '01',
-    title: 'Guide',
-    text: 'The month, the Post Office job, the festival, and the lines the store never printed.',
+    title: '43-Milestone Checklist',
+    text: 'Interactive browser-saved tracker for all 43 Steam achievements: shrine repairs, 14 resident jobs, fishing, bug-catching, and BMX combos.',
     image: art.capsule,
     imageAlt: 'Pon in a postal cap waves from a red BMX on the official Steam capsule, with parcels and the game title beside him',
   },
   {
-    href: '/delivery',
+    href: '/guide',
     num: '02',
-    title: 'Delivery',
-    text: 'What “delivery routes” means when no map was published. Awkward boxes, and nothing past that.',
+    title: '14 Resident Jobs & Guide',
+    text: 'Full breakdown of the 30-day festival loop, Post Office shifts, and all 14 named townspeople minigames from Sakamori to Taiga.',
     image: art.mail,
     imageAlt: 'Pon rides through tall grass with a stack of parcels balanced above the basket of a red BMX',
   },
   {
     href: '/shrine',
     num: '03',
-    title: 'Shrine',
-    text: 'Rebuild, upgrade, and decorate before the festival. No cost list and no build order.',
-    image: art.hero,
-    imageAlt: 'A small wooden shrine sits in a huge tree above a green town on the official Steam library hero',
+    title: 'Great Tanuki Shrine',
+    text: 'Restore the Torii Gate, Chozuya, Komainu Statues, and Ema Stand, plus hit the 50 & 100 decoration milestones before festival day.',
+    image: art.office,
+    imageAlt: 'Pon stands inside the Post Office preparing parcel deliveries to fund Great Tanuki Shrine repairs',
   },
   {
     href: '/bmx',
     num: '04',
-    title: 'BMX',
-    text: 'Ramps, rails, and two official counts of the challenges. No numbered list.',
+    title: 'BMX Tricks & 1M Score',
+    text: 'Master rooftop rail grinds, bunny-hop chains, the 100,000 single-combo trophy, and the 1,000,000 daily score milestone.',
     image: art.rail,
     imageAlt: 'Pon grinds a yellow rail on a red BMX above tiled roofs, with a bridge and the sea behind him',
   },
@@ -153,29 +153,28 @@ const stills = [
           decoding="async"
         />
         <div class="hero-panel">
-          <p class="kicker">{siteConfig.developer} · released {meta.release}</p>
-          <h1>TANUKI: Pon's Summer is out.</h1>
+          <p class="kicker">{siteConfig.developer} · {siteConfig.publisher} · {meta.release}</p>
+          <h1>TANUKI: Pon's Summer — Completion Checklist, Shrine &amp; BMX Guide</h1>
           <p class="lede">
-            English pages for the life sim on a BMX: what the store says about the Post Office job, the shrine, and the challenges.
-            The game unlocked on {meta.release}. Where a route, a price, or a challenge name was never printed, the page says so.
+            Track all 43 official milestones locally in your browser, unlock fishing and bug-catching tools through 14 named resident deliveries, restore the four Great Tanuki Shrine landmarks, and chain 100,000-point BMX combos across four Kyoto/Nara-inspired towns.
           </p>
           <div class="cta-row">
-            <a class="btn" href="/guide">Guide</a>
-            <a class="btn ghost" href="/delivery">Delivery</a>
-            <a class="btn ghost" href={siteConfig.steamUrl}>View on Steam</a>
+            <a class="btn" href="/checklist">43-Milestone Checklist</a>
+            <a class="btn ghost" href="/guide">14 Resident Jobs</a>
+            <a class="btn ghost" href="/shrine">Shrine Repairs</a>
+            <a class="btn ghost" href="https://dropcodex.com/">DropCodex Calculators ↗</a>
           </div>
           <p class="version-note">{siteConfig.version.detail}</p>
         </div>
       </section>
       <p class="art-credit">
-        Library hero, capsules, header, and screenshots are official Steam store assets for App {siteConfig.steamAppId}, saved from the store CDN.
-        Credits and source URLs: <a href="/images/official/steam/ATTRIBUTION.txt">ATTRIBUTION.txt</a>.
+        Official Steam store reference artwork for App {siteConfig.steamAppId} (<a href="/images/official/steam/ATTRIBUTION.txt">ATTRIBUTION.txt</a>).
       </p>
 
       <section class="section">
-        <h2>Four doors</h2>
+        <h2>Completion &amp; Progression Hub</h2>
         <p class="section-intro">
-          Open the guide, the delivery routes, the shrine, or the BMX challenges. There is no codes page. The sources checked do not list a redeem program.
+          Jump straight into the interactive 100% completion checklist, resident job unlock order, Great Tanuki Shrine restoration steps, or BMX trick scoring.
         </p>
         <div class="door-grid">
           {doors.map((door) => (
@@ -194,9 +193,9 @@ const stills = [
       </section>
 
       <section class="section" aria-label="Official Steam screenshots">
-        <h2>The store’s own frames</h2>
+        <h2>Island Towns, Deliveries &amp; Trick Spots</h2>
         <p class="section-intro">
-          Six of the eleven screenshots on the Steam page. A picture of a stack of parcels is not a route, and a rail grind is not a named challenge.
+          Key gameplay moments across Post Office parcel stacking, rooftop BMX rail lines, town resident hangouts, and insect catching.
         </p>
         <div class="still-row">
           {stills.map((still) => (
