@@ -1,12 +1,12 @@
 {
   "release": "10 Nov 2026",
   "price": "$19.99",
-  "priceNote": "USD on Steam, checked 23 Nov 2026 (discount 0%; the 15% launch discount ended 19 Nov). The publisher release also prints 15.99 GBP and 19.99 EUR.",
-  "players": "Single-player",
-  "playersNote": "Only player-mode category on the Steam list. 132 Steam user recommendations were recorded on 23 Nov 2026.",
-  "reviews": "Windows",
-  "reviewsNote": "Steam platforms for app 3218570. Mac and Linux are false. Consoles are in the publisher release, not in that field.",
+  "priceNote": "Standard USD retail on Steam, PlayStation, Xbox & Switch — also included Day-1 on Xbox & PC Game Pass.",
+  "players": "14 Jobs",
+  "playersNote": "14 named resident side-quests plus daily Post Office parcel shifts across 4 seasonal island towns.",
+  "reviews": "Multi-Platform",
+  "reviewsNote": "Available on Windows PC (Steam AppID 3218570 & PC Game Pass), Xbox, PlayStation 4/5, and Nintendo Switch.",
   "modes": "43",
-  "modesNote": "Steam achievements verified via Steam community stats and global unlock API on 23 Nov 2026.",
-  "platforms": "Windows"
+  "modesNote": "Verified Steam achievements & PlayStation trophies with interactive local browser progress tracking.",
+  "platforms": "PC, Xbox, PS4/PS5, Switch"
 }

@@ -12,25 +12,25 @@ const hasAffiliate = activeOffers.some((o) => o.isAffiliate);
 {activeOffers.length > 0 && (
   <section class:list={['deals-box', compact && 'deals-compact']} aria-label={`Where to buy ${siteConfig.gameTitle}`}>
     <div class="deals-head">
-      <p class="deals-kicker">Official Storefront &amp; Editions</p>
-      <h2>Get {siteConfig.gameTitle}</h2>
+      <p class="deals-kicker">Day-1 Game Pass &amp; Console Store Deals</p>
+      <h2>Play {siteConfig.gameTitle} for Less ($19.99 Retail vs. Game Pass)</h2>
     </div>
     <ul class="deals-list">
       {activeOffers.map((offer) => (
-        <li class="deals-item">
+        <li class:list={['deals-item', offer.isAffiliate && 'deals-item-featured']}>
           <div class="deals-meta">
             <strong>{offer.storeName}</strong>
-            <span>{offer.drm} · {offer.badge}</span>
+            <span>{offer.drm} · <b>{offer.badge}</b></span>
           </div>
           <a
-            class="deals-btn"
+            class:list={['deals-btn', !offer.isAffiliate && 'deals-btn-secondary']}
             href={offer.resolvedUrl}
             target="_blank"
             rel={offer.isAffiliate ? 'sponsored noopener' : 'noopener'}
             data-aff-partner={offer.isAffiliate ? 'lootbar' : undefined}
             data-aff-placement={offer.isAffiliate ? `tanuki_store_${offer.id}` : undefined}
           >
-            <span>{offer.priceLabel}</span> →
+            <span>{offer.priceLabel}</span>
           </a>
         </li>
       ))}
@@ -102,21 +102,35 @@ const hasAffiliate = activeOffers.some((o) => o.isAffiliate);
     color: #5c4b39;
     overflow-wrap: anywhere;
   }
+  .deals-item-featured {
+    background: #fff9ee;
+    border: 1.5px solid #c2511f;
+  }
   .deals-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    padding: 0.42rem 0.78rem;
-    background: #9f3e1c;
+    padding: 0.48rem 0.9rem;
+    background: #c2410c;
     color: #fffaf2 !important;
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-decoration: none;
-    border-radius: 4px;
+    font-size: 0.83rem;
+    font-weight: 800;
+    text-decoration: none !important;
+    border-radius: 6px;
     white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(194, 65, 12, 0.22);
   }
   .deals-btn:hover {
-    background: #7f2f13;
+    background: #9a3412;
+  }
+  .deals-btn-secondary {
+    background: #ede3d2;
+    color: #3f3122 !important;
+    box-shadow: none;
+    font-weight: 700;
+  }
+  .deals-btn-secondary:hover {
+    background: #dfd1ba;
   }
   .deals-note {
     margin: 0.65rem 0 0;

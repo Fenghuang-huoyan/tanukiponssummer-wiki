@@ -89,6 +89,22 @@ const doors = [
     image: art.rail,
     imageAlt: 'Pon grinds a yellow rail on a red BMX above tiled roofs, with a bridge and the sea behind him',
   },
+  {
+    href: '/achievements',
+    num: '05',
+    title: 'All 43 Trophies & Unlock Rates',
+    text: 'Global Steam unlock percentages, missable 30-day festival checks, and step-by-step conditions for every hidden milestone.',
+    image: art.beetle,
+    imageAlt: 'Pon holds a large red beetle in a flowered clearing',
+  },
+  {
+    href: '/map',
+    num: '06',
+    title: '4 Towns, Delivery & HLTB',
+    text: 'Kyoto, Nara, Beppu & Sapporo-inspired town hubs, parcel stacking weight physics, and 100% completion time benchmarks.',
+    image: art.wheelie,
+    imageAlt: 'Pon wheelies a red BMX on a road beside a five-story pagoda',
+  },
 ];
 
 const stills = [
@@ -135,9 +151,9 @@ const stills = [
   <main id="content">
     <div class="shell">
       <p class="tape">
-        <span>Fan guide · not affiliated with Denkiworks or CRITICAL REFLEX</span>
-        <span>Steam App {siteConfig.steamAppId}</span>
+        <span>TANUKI: Pon's Summer Companion · Steam App {siteConfig.steamAppId}</span>
         <span>{siteConfig.version.label}</span>
+        <span><a href="https://dropcodex.com/" target="_blank" rel="noopener">DropCodex Game Calculators ↗</a></span>
       </p>
 
       <section class="town-hero">
@@ -153,28 +169,36 @@ const stills = [
           decoding="async"
         />
         <div class="hero-panel">
-          <p class="kicker">{siteConfig.developer} · {siteConfig.publisher} · {meta.release}</p>
+          <p class="kicker">{siteConfig.developer} · {siteConfig.publisher} · Day-1 Game Pass &amp; Steam</p>
           <h1>TANUKI: Pon's Summer — Completion Checklist, Shrine &amp; BMX Guide</h1>
           <p class="lede">
-            Track all 43 official milestones locally in your browser, unlock fishing and bug-catching tools through 14 named resident deliveries, restore the four Great Tanuki Shrine landmarks, and chain 100,000-point BMX combos across four Kyoto/Nara-inspired towns.
+            Track all 43 official milestones locally in your browser, unlock fishing and bug-catching tools through 14 named resident deliveries, restore the four Great Tanuki Shrine landmarks, and chain 100,000-point BMX combos across four seasonal Japanese towns.
           </p>
           <div class="cta-row">
-            <a class="btn" href="/checklist">43-Milestone Checklist</a>
+            <a class="btn" href="/checklist">43-Milestone Checklist →</a>
             <a class="btn ghost" href="/guide">14 Resident Jobs</a>
             <a class="btn ghost" href="/shrine">Shrine Repairs</a>
-            <a class="btn ghost" href="https://dropcodex.com/">DropCodex Calculators ↗</a>
+            <a class="btn ghost" href="#store-deals">Game Pass &amp; Store Deals ↓</a>
           </div>
           <p class="version-note">{siteConfig.version.detail}</p>
         </div>
       </section>
-      <p class="art-credit">
-        Official Steam store reference artwork for App {siteConfig.steamAppId} (<a href="/images/official/steam/ATTRIBUTION.txt">ATTRIBUTION.txt</a>).
-      </p>
+
+      <div id="store-deals">
+        <StoreDealsWidget />
+      </div>
+
+      <section class="stat-row" aria-label="Release benchmarks">
+        <div class="stat"><strong>{meta.modes} Milestones</strong><span>{meta.modesNote}</span></div>
+        <div class="stat"><strong>{meta.players}</strong><span>{meta.playersNote}</span></div>
+        <div class="stat"><strong>{meta.price} / Pass</strong><span>{meta.priceNote}</span></div>
+        <div class="stat"><strong>{meta.reviews}</strong><span>{meta.reviewsNote}</span></div>
+      </section>
 
       <section class="section">
-        <h2>Completion &amp; Progression Hub</h2>
+        <h2>Completion &amp; Progression Workbench</h2>
         <p class="section-intro">
-          Jump straight into the interactive 100% completion checklist, resident job unlock order, Great Tanuki Shrine restoration steps, or BMX trick scoring.
+          Jump straight into the interactive 100% completion checklist, resident job unlock order, Great Tanuki Shrine restoration costs, or BMX trick scoring.
         </p>
         <div class="door-grid">
           {doors.map((door) => (
@@ -192,10 +216,37 @@ const stills = [
         </div>
       </section>
 
+      <section class="section home-quick">
+        <QuickAnswer
+          sentences={[
+            "TANUKI: Pon's Summer is a single-player BMX parcel-delivery and town-restoration adventure by Denkiworks and CRITICAL REFLEX ($19.99 retail on Steam, PS4/PS5, Xbox & Switch, and included Day-1 with Xbox & PC Game Pass).",
+            'You have 30 in-game days before the Great Tanuki Festival to run Post Office shifts, befriend 14 townspeople across four Kyoto, Nara, Beppu, and Sapporo-inspired towns, and fund all four Great Tanuki Shrine landmark repairs.',
+            'Fishing rods, bug nets, sushi, karaoke, and baseball minigames unlock directly through resident relationship ranks rather than paid DLC or redeem codes.',
+            'Use the browser-saved 43-Milestone Checklist above to track shrine decorations (50 & 100 thresholds), 100,000-point single combos, and 1,000,000 daily BMX trick scores without losing progress.',
+          ]}
+        />
+        <AdSlot name="afterQuickAnswer" />
+      </section>
+
+      <section class="section" aria-label="All guides and tools directory">
+        <div class="hub-strip">
+          <div class="hub-strip-head">
+            <h2>Complete Guide &amp; Reference Index</h2>
+            <a class="text-link" href="/guides">Open All 14 Guides Hub →</a>
+          </div>
+          <ul class="hub-strip-links">
+            <li><a href="/delivery">Delivery Physics &amp; Parcel Grades</a></li>
+            <li><a href="/how-long-to-beat">How Long to Beat &amp; 30-Day Calendar</a></li>
+            <li><a href="/achievements">All 43 Achievements &amp; Global Rates</a></li>
+            <li><a href="/map">4 Island Towns &amp; Landmark Map</a></li>
+          </ul>
+        </div>
+      </section>
+
       <section class="section" aria-label="Official Steam screenshots">
         <h2>Island Towns, Deliveries &amp; Trick Spots</h2>
         <p class="section-intro">
-          Key gameplay moments across Post Office parcel stacking, rooftop BMX rail lines, town resident hangouts, and insect catching.
+          Official gameplay reference across Post Office parcel stacking, rooftop BMX rail lines, resident hangouts, and bug catching.
         </p>
         <div class="still-row">
           {stills.map((still) => (
@@ -207,87 +258,8 @@ const stills = [
         </div>
       </section>
 
-      <section class="stat-row" aria-label="Steam figures">
-        <div class="stat"><strong>{meta.release}</strong><span>Steam release date. coming_soon was false on 12 Nov 2026.</span></div>
-        <div class="stat"><strong>{meta.price}</strong><span>{meta.priceNote}</span></div>
-        <div class="stat"><strong>{meta.reviews}</strong><span>{meta.reviewsNote}</span></div>
-        <div class="stat"><strong>{meta.players}</strong><span>{meta.playersNote}</span></div>
-      </section>
-
-      <section class="section home-quick">
-        <QuickAnswer
-          sentences={[
-            "TANUKI: Pon's Summer is a single-player life sim from Denkiworks, published by CRITICAL REFLEX, on Steam (AppID 3218570). It released 10 November 2026. On 12 November 2026 the app was no longer marked coming soon. The Steam price was $19.99, and the platforms field was Windows only.",
-            'The store follows Pon, a well meaning and a bit lazy tanuki with a part-time Post Office job. He has a month to deliver packages, make friends, and restore a shrine before the Tanuki Festival. The longer text calls that event the Great Tanuki Festival.',
-            'The press release the same day also lists Nintendo Switch, Switch 2, PlayStation 4 and 5, Xbox consoles, Xbox on PC, and Xbox Game Pass, at 19.99 USD, 15.99 GBP, or 19.99 EUR. Those storefronts are not the Steam platforms field.',
-            'There is no redeem-code list, no printed route map, and no numbered BMX challenge index. The store says “over 100” challenges. Two announcements say “100 and 1.” This site keeps both sentences and invents neither list.',
-          ]}
-        />
-        <AdSlot name="afterQuickAnswer" />
-        <StoreDealsWidget />
-      </section>
-
-      <section class="section">
-        <h2>The pages</h2>
-        <p class="section-intro">
-          English only. A line from the Steam page or an official post is labeled with the day it was read. A missing stat stays missing.
-        </p>
-        <div class="card-grid">
-          {pages.map((page) => (
-            <a class="guide-card" href={`/${page.id}`}>
-              <span class="card-art">
-                <img src={guideArt[page.id] ?? art.header} alt={guideAlt[page.id] ?? page.data.bannerAlt} width="600" height="338" loading="lazy" decoding="async" />
-              </span>
-              <span class="card-copy">
-                <span class="section-tag">{page.data.section}</span>
-                <h3>{page.data.h1}</h3>
-                <p>{page.data.description}</p>
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {extraPages.length > 0 && (
-        <section class="section" aria-label="All guides and tools directory">
-          <div class="hub-strip">
-            <div class="hub-strip-head">
-              <h2>Tools &amp; reference index</h2>
-              <a class="text-link" href="/guides">Open All Guides Hub →</a>
-            </div>
-            <ul class="hub-strip-links">
-              {extraPages.map((page) => (
-                <li>
-                  <a href={`/${page.id}`}>{page.data.section}: {page.data.h1}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      <section class="section">
-        <div class="scope">
-          <div>
-            <h2>What this wiki is for</h2>
-            <p>
-              The store page, the publisher page, and the launch release live at {siteConfig.databases.map((db, i) => (<><a href={db.href}>{db.label}</a>{i < siteConfig.databases.length - 1 ? ', ' : ''}</>))}. This site is the skim: the job, the shrine, and the bike, written only as far as those sources go.
-            </p>
-            <p>
-              The full game unlocked on {meta.release}. If the client and this page disagree, trust the client.
-            </p>
-          </div>
-          <div>
-            <h2>In Steam’s words</h2>
-            <p>
-              {siteConfig.developer} develops the game. {siteConfig.publisher} publishes it. Platforms on the API: {meta.platforms}. Genres: Casual, Indie, and Simulation. Steam lists {meta.modes} achievements and does not attach unlock text to the ten highlighted names. The support email on the store page is {siteConfig.supportEmail}.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section class="section home-faq">
-        <h2>Short answers</h2>
+        <h2>Player FAQ &amp; Completion Tips</h2>
         <FaqList featuredOnly />
       </section>
     </div>

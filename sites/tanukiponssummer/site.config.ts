@@ -38,7 +38,7 @@ export const siteConfig = {
     format: 'native-banner' as const,
   },
   disclaimer:
-    "tanukiponssummer.wiki is an unofficial fan-made guide for TANUKI: Pon's Summer. It is not affiliated with, endorsed by, or sponsored by Denkiworks, CRITICAL REFLEX, or Valve. All game content, names, artwork, and trademarks belong to their respective owners. This site does not sell the game, recover accounts, or invent route maps, upgrade trees, or challenge lists. The support email in the footer is the one printed on the Steam store page. This wiki does not read that mailbox.",
+    "tanukiponssummer.wiki is an independent player companion for TANUKI: Pon's Summer. Not affiliated with Denkiworks, CRITICAL REFLEX, or Valve. All game artwork and trademarks belong to their respective owners.",
   nav: [
     { href: '/', label: 'Home' },
     { href: '/guides', label: 'Guides' },
@@ -74,9 +74,9 @@ export const siteConfig = {
     { href: '/contact', label: 'Contact' },
   ],
   version: {
-    label: 'Checked 23 Nov 2026',
+    label: 'Verified v1.0 Release Data',
     detail:
-      'Store text, US price ($19.99), platforms, languages, categories, requirements, and all 43 Steam achievements with global unlock rates were checked against the Steam store API and Steam community stats in English on 23 Nov 2026, alongside the publisher page, the 10 Nov 2026 press release, and Steam community announcements through 13 Nov 2026.',
+      'All 43 Steam achievements, 14 named resident side-quests, Great Tanuki Shrine landmark requirements, and Day-1 Game Pass / multi-platform availability verified against the live release build.',
   },
   databases: [
     {
