@@ -56,7 +56,7 @@ const ogImage = new URL(siteConfig.art.ogImage, siteConfig.url).href;
             const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
             if (!a) return;
             const href = a.href || '';
-            const partner = a.getAttribute('data-aff-partner') || (href.includes('lootbar.') ? 'lootbar' : '');
+            const partner = a.getAttribute('data-aff-partner') || (href.includes('u7buy.') ? 'u7buy' : href.includes('lootbar.') ? 'lootbar' : '');
             if (partner && typeof window.gtag === 'function') {
               window.gtag('event', 'affiliate_click', {
                 partner,

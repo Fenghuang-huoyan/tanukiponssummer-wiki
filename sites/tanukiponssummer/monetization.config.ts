@@ -10,23 +10,23 @@ export type StoreOffer = {
 
 export const monetizationConfig = {
   disclosure:
-    'Official store links open directly. Discounted digital wallet card links (LootBar) may earn a referral commission at no extra cost to you.',
+    'Official store links open directly. Discounted Xbox & PlayStation balance top-up links (U7BUY) may earn a referral commission at no extra cost to you.',
   offers: [
     {
-      id: 'lootbar-game-pass',
-      storeName: 'Xbox & PC Game Pass Ultimate (Play Day-1)',
-      badge: 'Best Value · Included in Pass',
-      drm: 'US Digital Subscription Code via LootBar · PC & Xbox',
+      id: 'u7buy-xbox-topup',
+      storeName: 'Xbox & PC Game Pass / Balance Recharge (Play Day-1)',
+      badge: 'Save 10–15% · Included in Pass',
+      drm: 'US & EU Xbox / Microsoft Balance Top-Up via U7BUY',
       priceLabel: 'Get Discounted Game Pass →',
-      affiliateUrl: 'https://www.lootbar.com/gift-card/xbox-game-pass?aff_short=dropcodex',
+      affiliateUrl: 'https://www.u7buy.com/xbox/top-up?referral-code=IoX8zaUp',
     },
     {
-      id: 'lootbar-psn-wallet',
-      storeName: 'PlayStation Store Gift Cards (PS4 / PS5)',
-      badge: 'Console Wallet Savings',
-      drm: 'US PSN Wallet Top-Up Code via LootBar',
-      priceLabel: 'Get PSN Gift Card Deal →',
-      affiliateUrl: 'https://www.lootbar.com/gift-card/playstation-gift-card?aff_short=dropcodex',
+      id: 'u7buy-psn-topup',
+      storeName: 'PlayStation PSN Wallet Top-Up (PS4 / PS5)',
+      badge: 'Save 10–15% Console Balance',
+      drm: 'Discounted PSN Wallet Balance Recharge via U7BUY',
+      priceLabel: 'Get PSN Top-Up Deal →',
+      affiliateUrl: 'https://www.u7buy.com/playstation/top-up?referral-code=IoX8zaUp',
     },
     {
       id: 'steam-official',

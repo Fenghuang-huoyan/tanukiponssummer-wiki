@@ -27,7 +27,7 @@ const hasAffiliate = activeOffers.some((o) => o.isAffiliate);
             href={offer.resolvedUrl}
             target="_blank"
             rel={offer.isAffiliate ? 'sponsored noopener' : 'noopener'}
-            data-aff-partner={offer.isAffiliate ? 'lootbar' : undefined}
+            data-aff-partner={offer.isAffiliate ? 'u7buy' : undefined}
             data-aff-placement={offer.isAffiliate ? `tanuki_store_${offer.id}` : undefined}
           >
             <span>{offer.priceLabel}</span>
