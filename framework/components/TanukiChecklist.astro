@@ -54,7 +54,10 @@ const festivalChecks = [
           (<span id="chk-done-pct">0%</span>)
         </p>
       </div>
-      <button type="button" class="tool-reset" id="chk-reset-btn">Reset progress</button>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="tool-reset" id="chk-share-btn" style="background:#e25a2a;color:#fff;border-color:#e25a2a;">Copy Share Link</button>
+        <button type="button" class="tool-reset" id="chk-reset-btn">Reset progress</button>
+      </div>
     </div>
     <div class="tool-bar" role="progressbar" aria-valuemin="0" aria-valuemax={items.length} aria-valuenow="0" id="chk-progressbar">
       <div class="tool-bar-fill" id="chk-bar-fill" style="width: 0%"></div>
@@ -152,10 +155,34 @@ const festivalChecks = [
   if (root) {
     let saved: Record<string, boolean> = {};
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) saved = JSON.parse(raw) || {};
+      const hash = window.location.hash || '';
+      const m = hash.match(/p=([A-Za-z0-9,_-]+)/);
+      if (m && m[1]) {
+        m[1].split(',').filter(Boolean).forEach((k) => { saved[k] = true; });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      } else {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw) || {};
+      }
     } catch {
       saved = {};
+    }
+
+    const shareBtn = document.getElementById('chk-share-btn') as HTMLButtonElement | null;
+    if (shareBtn) {
+      shareBtn.addEventListener('click', async () => {
+        const keys = Object.keys(saved).filter((k) => saved[k]);
+        const url = `${window.location.origin}${window.location.pathname}${keys.length ? '#p=' + keys.join(',') : ''}`;
+        try {
+          await navigator.clipboard.writeText(url);
+          shareBtn.textContent = 'Link Copied!';
+          setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 2000);
+        } catch {
+          window.location.hash = keys.length ? 'p=' + keys.join(',') : '';
+          shareBtn.textContent = 'URL Updated!';
+          setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 2000);
+        }
+      });
     }
 
     const boxes = Array.from(root.querySelectorAll<HTMLInputElement>('input[data-check-id]'));
@@ -222,12 +249,14 @@ const festivalChecks = [
       });
 
       const query = (searchInput?.value || '').trim().toLowerCase();
+      const terms = query ? query.split(/\s+/).filter(Boolean) : [];
       const hideDone = Boolean(hideDoneInput?.checked);
       let visibleCount = 0;
 
       listItems.forEach((li) => {
         const catMatch = activeCat === 'all' || li.dataset.cat === activeCat;
-        const textMatch = !query || (li.dataset.search || '').includes(query);
+        const hay = li.dataset.search || '';
+        const textMatch = terms.length === 0 || terms.every((t) => hay.includes(t));
         const doneMatch = !hideDone || !li.classList.contains('is-done');
         const show = catMatch && textMatch && doneMatch;
         li.hidden = !show;

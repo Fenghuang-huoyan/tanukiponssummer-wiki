@@ -151,9 +151,9 @@ const stills = [
   <main id="content">
     <div class="shell">
       <p class="tape">
-        <span>TANUKI: Pon's Summer Companion · Steam App {siteConfig.steamAppId}</span>
+        <span>TANUKI: Pon's Summer Fan Companion · Steam App {siteConfig.steamAppId}</span>
         <span>{siteConfig.version.label}</span>
-        <span><a href="https://dropcodex.com/" target="_blank" rel="noopener">DropCodex Game Calculators ↗</a></span>
+        <span>Unofficial Guide</span>
       </p>
 
       <section class="town-hero">
@@ -170,23 +170,19 @@ const stills = [
         />
         <div class="hero-panel">
           <p class="kicker">{siteConfig.developer} · {siteConfig.publisher} · Day-1 Game Pass &amp; Steam</p>
-          <h1>TANUKI: Pon's Summer — Completion Checklist, Shrine &amp; BMX Guide</h1>
+          <h1>TANUKI: Pon's Summer — 43-Milestone Checklist &amp; Guide</h1>
           <p class="lede">
-            Track all 43 official milestones locally in your browser, unlock fishing and bug-catching tools through 14 named resident deliveries, restore the four Great Tanuki Shrine landmarks, and chain 100,000-point BMX combos across four seasonal Japanese towns.
+            Track all 43 Steam achievements locally in your browser, unlock fishing and bug-catching through 14 resident jobs, and restore the Great Tanuki Shrine in 30 days.
           </p>
           <div class="cta-row">
-            <a class="btn" href="/checklist">43-Milestone Checklist →</a>
+            <a class="btn" href="/checklist">Open 43-Milestone Checklist →</a>
+            <a class="btn ghost" href="/achievements">All 43 Trophies</a>
             <a class="btn ghost" href="/guide">14 Resident Jobs</a>
             <a class="btn ghost" href="/shrine">Shrine Repairs</a>
-            <a class="btn ghost" href="#store-deals">Game Pass &amp; Store Deals ↓</a>
           </div>
           <p class="version-note">{siteConfig.version.detail}</p>
         </div>
       </section>
-
-      <div id="store-deals">
-        <StoreDealsWidget />
-      </div>
 
       <section class="stat-row" aria-label="Release benchmarks">
         <div class="stat"><strong>{meta.modes} Milestones</strong><span>{meta.modesNote}</span></div>
@@ -196,7 +192,7 @@ const stills = [
       </section>
 
       <section class="section">
-        <h2>Completion &amp; Progression Workbench</h2>
+        <h2>Completion Tools &amp; Guides</h2>
         <p class="section-intro">
           Jump straight into the interactive 100% completion checklist, resident job unlock order, Great Tanuki Shrine restoration costs, or BMX trick scoring.
         </p>
@@ -262,6 +258,10 @@ const stills = [
         <h2>Player FAQ &amp; Completion Tips</h2>
         <FaqList featuredOnly />
       </section>
+
+      <div id="store-deals" style="margin-top: 2rem;">
+        <StoreDealsWidget />
+      </div>
     </div>
   </main>
 </BaseLayout>
